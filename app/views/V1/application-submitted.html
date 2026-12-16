@@ -1,15 +1,16 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Application submitted - GOV.UK
+  Confirmation - Companies House - GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Beta"
-    },
-    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+{% set bodyClasses = "application-submitted" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    productName: "Companies House",
+    containerClasses: "govuk-width-container"
   }) }}
 {% endblock %}
 
@@ -17,12 +18,46 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       {{ govukPanel({
-        titleText: "Objection submitted"
+        titleText: "Objection application submitted",
+        html: 'on ' + data.submittedDate + '<br><br>Your reference number is<br><strong>' + data.referenceNumber + '</strong>',
+        classes: "govuk-panel--confirmation"
       }) }}
 
-      <p class="govuk-body">
-        We have received your objection to {{ data.companyName }}.
-      </p>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Name" },
+            value: { text: data.objectingEntityName }
+          },
+          {
+            key: { text: "Share identity if company requests it?" },
+            value: { text: "Yes" if data.shareContactDetails == "yes" else "No" }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-l">Objection application</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Company name" },
+            value: { text: data.companyName }
+          },
+          {
+            key: { text: "Company number" },
+            value: { text: data.companyNumber }
+          },
+          {
+            key: { text: "Objection reason" },
+            value: { text: data.reason }
+          },
+          {
+            key: { text: "Supporting documents" },
+            value: { text: data.supportingDocumentName }
+          }
+        ]
+      }) }}
 
       <h2 class="govuk-heading-m">What happens next</h2>
 

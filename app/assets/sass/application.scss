@@ -99,3 +99,17 @@ body.prototype-page-index .govuk-header__product-name {
   font: inherit;
   padding: 0;
 }
+
+body.application-submitted .govuk-header__product-name {
+  left: auto;
+  max-width: none;
+  position: static;
+  text-align: left;
+  top: auto;
+  transform: none;
+  white-space: normal;
+}
+
+body.application-submitted .govuk-panel--confirmation {
+  background-color: #00703c;
+}

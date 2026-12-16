@@ -189,5 +189,7 @@ router.post('/V1/document-upload', (req, res) => {
 })
 
 router.post('/V1/check-your-answers', (req, res) => {
+  req.session.data.submittedDate = '16 December 2026'
+  req.session.data.referenceNumber = 'OBJ-AB12-CD34-EF56'
   res.redirect('/V1/application-submitted')
 })
