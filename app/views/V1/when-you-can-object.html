@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+When you can object - GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-xl">
+      Object to a limited company being struck off
+    </span>
+
+    <h1 class="govuk-heading-xl">
+      When you can object
+    </h1>
+
+    <p class="govuk-body">
+      You can object to a limited company being struck off the Companies Register if:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        you are a shareholder or other interested party, such as a creditor
+      </li>
+      <li>
+        you have a reason to stop the company being removed from the register – for example, you have a legal claim against them or they owe you money
+      </li>
+    </ul>
+
+    <p class="govuk-body">
+      You can only object after notice that the company is going to be struck off has been published in
+      <a class="govuk-link" href="https://www.thegazette.co.uk/">The Gazette</a>.
+    </p>
+
+    <p class="govuk-body">
+      You must have evidence to support your objection – for example, invoices or other evidence showing the company owes you money.
+    </p>
+
+    {{ govukInsetText({
+      html: 'You can <a class="govuk-link" href="https://www.gov.uk/strike-off-your-company-from-companies-register/withdraw-your-application">withdraw your own company’s application to be struck off</a> if you’re a director.'
+    }) }}
+
+    <h2 class="govuk-heading-m">
+      If the company has already been struck off
+    </h2>
+
+    <p class="govuk-body">
+      If the company has already been struck off, you’ll need to
+      <a class="govuk-link" href="https://www.gov.uk/claiming-money-or-property-from-dissolved-company/restore-company-court-order">apply for a court order to restore a company</a>
+      instead. You can only do this in certain circumstances – for example, if they owed you money when they were dissolved.
+    </p>
+
+    {{ govukButton({
+      text: "Next",
+      href: "make-an-objection.html"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

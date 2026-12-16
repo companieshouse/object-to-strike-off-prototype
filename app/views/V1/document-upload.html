@@ -1,0 +1,157 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {% if errorList %}Error: {% endif %}
+  Upload documents to support your objection - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+  }) }}
+
+  <div class="signed-in-user">
+    {% if data.email %}
+      <span>{{ data.email }}</span>
+    {% endif %}
+    <a class="govuk-link" href="#">Sign out</a>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "objection-reason.html"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form action="/V1/document-upload" method="post" novalidate>
+        <h1 class="govuk-heading-l">Upload documents to support your objection</h1>
+
+        <p class="govuk-body">
+          You must upload at least one supporting document as part of your application.
+        </p>
+
+        <p class="govuk-body">Documents must:</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>show the full name of the company being struck off</li>
+          <li>show how the company is being pursued</li>
+          <li>be no more than 6 months older than today's date</li>
+          <li>show evidence that supports your objection, such as invoices or court documents</li>
+        </ul>
+
+        {{ govukFileUpload({
+          id: "supporting-document",
+          name: "supportingDocumentFile",
+          label: {
+            text: "Upload another document"
+          },
+          errorMessage: documentError,
+          attributes: {
+            accept: ".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"
+          }
+        }) }}
+
+        <div id="uploaded-documents" class="uploaded-document-list" aria-live="polite">
+          {% for fileName in data.supportingDocumentNames %}
+            <div class="uploaded-document-list__item" data-file-name="{{ fileName }}">
+              <a class="govuk-link" href="#">{{ fileName }}</a>
+              <button class="govuk-link uploaded-document-list__remove" type="button">
+                Remove<span class="govuk-visually-hidden"> {{ fileName }}</span>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div id="supporting-document-names">
+          {% for fileName in data.supportingDocumentNames %}
+            <input type="hidden" name="supportingDocumentName" value="{{ fileName }}">
+          {% endfor %}
+        </div>
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+
+      <script>
+        (function () {
+          const fileInput = document.getElementById('supporting-document')
+          const fileList = document.getElementById('uploaded-documents')
+          const hiddenInputs = document.getElementById('supporting-document-names')
+          let documentNames = Array.from(fileList.querySelectorAll('[data-file-name]'))
+            .map((item) => item.dataset.fileName)
+
+          function renderDocuments() {
+            fileList.replaceChildren()
+            hiddenInputs.replaceChildren()
+
+            documentNames.forEach((fileName) => {
+              const item = document.createElement('div')
+              item.className = 'uploaded-document-list__item'
+              item.dataset.fileName = fileName
+
+              const link = document.createElement('a')
+              link.className = 'govuk-link'
+              link.href = '#'
+              link.textContent = fileName
+
+              const remove = document.createElement('button')
+              remove.className = 'govuk-link uploaded-document-list__remove'
+              remove.type = 'button'
+              remove.append(document.createTextNode('Remove'))
+
+              const hiddenLabel = document.createElement('span')
+              hiddenLabel.className = 'govuk-visually-hidden'
+              hiddenLabel.textContent = ' ' + fileName
+              remove.append(hiddenLabel)
+
+              item.append(link, remove)
+              fileList.append(item)
+
+              const hiddenInput = document.createElement('input')
+              hiddenInput.type = 'hidden'
+              hiddenInput.name = 'supportingDocumentName'
+              hiddenInput.value = fileName
+              hiddenInputs.append(hiddenInput)
+            })
+          }
+
+          fileInput.addEventListener('change', function () {
+            Array.from(fileInput.files || []).forEach((file) => {
+              documentNames.push(file.name)
+            })
+            fileInput.value = ''
+            renderDocuments()
+          })
+
+          fileList.addEventListener('click', function (event) {
+            const remove = event.target.closest('button')
+            if (remove) {
+              const item = remove.closest('[data-file-name]')
+              documentNames = documentNames.filter((name) => name !== item.dataset.fileName)
+              renderDocuments()
+              return
+            }
+
+            if (event.target.closest('a')) {
+              event.preventDefault()
+            }
+          })
+        })()
+      </script>
+    </div>
+  </div>
+{% endblock %}

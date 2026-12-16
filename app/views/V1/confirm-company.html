@@ -1,0 +1,85 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {% if errorList %}Error: {% endif %}
+  Confirm the company - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+  }) }}
+
+  <div class="signed-in-user">
+    {% if data.email %}
+      <span>{{ data.email }}</span>
+    {% endif %}
+    <a class="govuk-link" href="#">Sign out</a>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "company-number.html"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form action="/V1/confirm-company" method="post" novalidate>
+        <h1 class="govuk-heading-l">Confirm the company</h1>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Company name" },
+              value: { text: data.companyName }
+            },
+            {
+              key: { text: "Company number" },
+              value: { text: data.companyNumber }
+            }
+          ]
+        }) }}
+
+        {{ govukRadios({
+          idPrefix: "company-confirmed",
+          name: "companyConfirmed",
+          fieldset: {
+            legend: {
+              text: "Is this the company you want to object to?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          errorMessage: companyConfirmedError,
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: data.companyConfirmed == "yes"
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: data.companyConfirmed == "no"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

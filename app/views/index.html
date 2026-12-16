@@ -1,0 +1,54 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Prototype versions" %}
+{% set bodyClasses = "prototype-index" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        {{ serviceName }}
+      </h1>
+
+      {{ govukNotificationBanner({
+        type: "important",
+        titleText: "Important",
+        html: '<h2 class="govuk-heading-m">V1 of this prototype mirrors the live service</h2><p class="govuk-body">Use V1 to view the current journey. Submitting shows a mock confirmation only; no objection is sent to Companies House.</p>'
+      }) }}
+
+      {{ govukTable({
+        caption: "Prototype versions",
+        captionClasses: "govuk-table__caption--m",
+        head: [
+          {
+            text: "Version"
+          },
+          {
+            text: "Created"
+          },
+          {
+            text: "Status"
+          }
+        ],
+        rows: [
+          [
+            {
+              html: '<a class="govuk-link" href="/V1/index.html">V1</a>'
+            },
+            {
+              text: "14/12/2026"
+            },
+            {
+              html: govukTag({
+                text: "As live",
+                classes: "govuk-tag--blue"
+              })
+            }
+          ]
+        ]
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

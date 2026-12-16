@@ -1,0 +1,106 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Make an objection - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Make an objection
+    </h1>
+
+    <p class="govuk-body">
+      To object online you need:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        the limited company number of the company that is being struck off -
+        <a class="govuk-link" href="https://www.gov.uk/get-information-about-a-company">get information about a limited company</a>
+      </li>
+      <li>
+        your supporting documents in a digital format (these must be images,
+        Microsoft Excel, Microsoft Word or PDF files)
+      </li>
+    </ul>
+
+    <p class="govuk-body">
+      Your supporting documents must:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        be less than 6 months old
+      </li>
+      <li>
+        clearly show the full name of the company, including the correct
+        name ending - for example ‘limited’ or ‘ltd’
+      </li>
+      <li>
+        support your reason for objecting, for example invoices proving
+        the company owes you money
+      </li>
+      <li>
+        be less than 4MB in size
+      </li>
+    </ul>
+
+    <p class="govuk-body">
+      You must object before the company is struck off the register.
+      The Gazette notice will say when the company will be struck off.
+      It will be either:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        2 months from the date in the notice
+      </li>
+      <li>
+        28 days from the date in the notice
+      </li>
+    </ul>
+
+    <p class="govuk-body">
+      You must have a Companies House account to make an objection online.
+      You can create an account before you start if you do not have one.
+    </p>
+
+    {{ govukButton({
+      text: "Make an objection",
+      href: "sign-in-to-companies-house.html",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">
+      If you need help to object
+    </h2>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/contact-companies-house">Contact Companies House</a>
+      if you cannot object online or need support because of a disability or health condition.
+    </p>
+
+    <nav class="govuk-pagination" aria-label="Pagination">
+      <div class="govuk-pagination__prev">
+        <a class="govuk-link govuk-pagination__link" href="when-you-can-object.html">
+          Previous: When you can object
+        </a>
+      </div>
+      <div class="govuk-pagination__next">
+        <a class="govuk-link govuk-pagination__link" href="after-you-object.html">
+          Next: After you object
+        </a>
+      </div>
+    </nav>
+
+  </div>
+</div>
+
+{% endblock %}

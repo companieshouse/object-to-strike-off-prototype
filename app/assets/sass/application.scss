@@ -1,0 +1,101 @@
+//
+// For guidance on how to add CSS and SCSS see:
+// https://prototype-kit.service.gov.uk/adding-css-javascript-and-images/
+// 
+
+// Add extra styles here
+body:not(.prototype-index):not(.prototype-page-index) .govuk-header {
+  background-color: #0b0c0c;
+  border-bottom: 8px solid #1d70b8;
+}
+
+.govuk-header__container {
+  position: relative;
+}
+
+.govuk-header__product-name {
+  left: calc(50% + 81px);
+  max-width: calc(100% - 190px);
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+body.prototype-index .govuk-header__product-name,
+body.prototype-page-index .govuk-header__product-name {
+  display: none;
+}
+
+.govuk-phase-banner__content__tag {
+  background-color: #1d70b8;
+  border: 0;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .govuk-header__product-name {
+    font-size: 16px;
+    max-width: calc(100% - 165px);
+  }
+}
+
+@media (max-width: 480px) {
+  .govuk-header__product-name {
+    left: auto;
+    max-width: 100%;
+    position: static;
+    text-align: left;
+    transform: none;
+    white-space: normal;
+  }
+}
+
+.signed-in-user {
+  align-items: center;
+  border-bottom: 1px solid #b1b4b6;
+  display: flex;
+  font-family: "GDS Transport", Arial, sans-serif;
+  font-size: 16px;
+  gap: 1rem;
+  justify-content: flex-end;
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.signed-in-user span {
+  font-size: inherit;
+}
+
+.signed-in-user a {
+  font-size: inherit;
+}
+
+.uploaded-document-list {
+  margin-bottom: 15px;
+}
+
+.uploaded-document-list__item {
+  align-items: center;
+  border: 1px solid #b1b4b6;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  max-width: 428px;
+  padding: 10px;
+}
+
+.uploaded-document-list__remove {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}

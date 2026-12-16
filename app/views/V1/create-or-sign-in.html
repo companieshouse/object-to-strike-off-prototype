@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Create your GOV.UK One Login or sign in - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+{{ govukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: 'This is a new service – your feedback will help us to improve it.'
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Create your GOV.UK One Login or sign in
+    </h1>
+
+    <p class="govuk-body">
+      You can use your GOV.UK One Login to access some government services.
+    </p>
+
+    <p class="govuk-body">
+      In the future, you'll be able to use it to access all services on GOV.UK.
+    </p>
+
+    <p class="govuk-body">
+      You'll need:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>an email address</li>
+      <li>a way to get security codes - this can be a UK mobile phone number or an authenticator app</li>
+    </ul>
+
+    <p class="govuk-body">
+      You can also use GOV.UK One Login in Welsh (Cymraeg).
+    </p>
+
+    {{ govukButton({
+      text: "Create your GOV.UK One Login",
+      href: "enter-email.html"
+    }) }}
+
+    <p class="govuk-body">
+      <a href="enter-email.html" class="govuk-link">Sign in</a>
+    </p>
+
+    <p class="govuk-body">
+      <a href="#" class="govuk-link">
+        Services you can use with GOV.UK One Login
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

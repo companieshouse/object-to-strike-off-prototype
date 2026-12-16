@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {% if errorList %}Error: {% endif %}
+  Why are you objecting to the company being struck off? - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+  }) }}
+
+  <div class="signed-in-user">
+    {% if data.email %}
+      <span>{{ data.email }}</span>
+    {% endif %}
+    <a class="govuk-link" href="#">Sign out</a>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "confirm-company.html"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form action="/V1/objection-reason" method="post" novalidate>
+        {{ govukTextarea({
+          name: "reason",
+          id: "reason",
+          label: {
+            text: "Why are you objecting to the company being struck off?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            text: "Give details of why the company should not be struck off."
+          },
+          value: data.reason,
+          errorMessage: reasonError,
+          attributes: {
+            required: true
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

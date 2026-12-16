@@ -1,0 +1,90 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check your answers - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+  }) }}
+
+  <div class="signed-in-user">
+    {% if data.email %}
+      <span>{{ data.email }}</span>
+    {% endif %}
+    <a class="govuk-link" href="#">Sign out</a>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "document-upload.html"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Check your answers</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Name or company you work for" },
+            value: { text: data.objectingEntityName },
+            actions: {
+              items: [
+                { href: "objecting-entity-name.html", text: "Change", visuallyHiddenText: "name or company you work for" }
+              ]
+            }
+          },
+          {
+            key: { text: "Company name" },
+            value: { text: data.companyName },
+            actions: {
+              items: [
+                { href: "company-number.html", text: "Change", visuallyHiddenText: "company" }
+              ]
+            }
+          },
+          {
+            key: { text: "Company number" },
+            value: { text: data.companyNumber },
+            actions: {
+              items: [
+                { href: "company-number.html", text: "Change", visuallyHiddenText: "company number" }
+              ]
+            }
+          },
+          {
+            key: { text: "Reason for objecting" },
+            value: { text: data.reason },
+            actions: {
+              items: [
+                { href: "objection-reason.html", text: "Change", visuallyHiddenText: "reason for objecting" }
+              ]
+            }
+          },
+          {
+            key: { text: "Supporting document" },
+            value: { text: data.supportingDocumentName },
+            actions: {
+              items: [
+                { href: "document-upload.html", text: "Change", visuallyHiddenText: "supporting document" }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <form action="/V1/check-your-answers" method="post">
+        {{ govukButton({
+          text: "Submit objection"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

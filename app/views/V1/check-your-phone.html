@@ -1,0 +1,76 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+{% if errorList %}Error: {% endif %}
+Check your phone - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+
+{{ govukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: "This is a new service – your feedback will help us to improve it."
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorList %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <form method="post" novalidate>
+
+      <h1 class="govuk-heading-l">
+        Check your phone
+      </h1>
+
+      <p class="govuk-body">
+        We have sent a code to your phone number ending with 923.
+      </p>
+
+      <p class="govuk-body">
+        It might take a few minutes to arrive.
+      </p>
+
+      <p class="govuk-body">
+        The code will expire after 15 minutes.
+      </p>
+
+      {{ govukInput({
+        label: {
+          text: "Enter the 6 digit code"
+        },
+        id: "security-code",
+        name: "_security-code",
+        classes: "govuk-input--width-10",
+        errorMessage: codeError,
+        inputmode: "numeric",
+        autocomplete: "one-time-code"
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      <p class="govuk-body">
+        <a href="problems-with-code" class="govuk-link">
+          Problems with the code?
+        </a>
+      </p>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

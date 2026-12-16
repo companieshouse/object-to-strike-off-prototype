@@ -1,0 +1,87 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {% if errorList %}Error: {% endif %}
+  Tell us your name, or the name of the company you work for - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service - Help us improve it by providing <a class="govuk-link" href="#">feedback</a>'
+  }) }}
+
+  <div class="signed-in-user">
+    {% if data.email %}
+      <span>{{ data.email }}</span>
+    {% endif %}
+    <a class="govuk-link" href="#">Sign out</a>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "who-is-applying-to-object.html"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form action="/V1/objecting-entity-name" method="post" novalidate>
+        <h1 class="govuk-heading-l">
+          Tell us your name, or the name of the company you work for
+        </h1>
+
+        {{ govukInput({
+          label: {
+            text: "Your name, or the name of the company you work for",
+            classes: "govuk-visually-hidden"
+          },
+          id: "objecting-entity-name",
+          name: "objectingEntityName",
+          value: data['objectingEntityName'],
+          errorMessage: nameError
+        }) }}
+
+        {{ govukRadios({
+          idPrefix: "share-contact-details",
+          name: "shareContactDetails",
+          fieldset: {
+            legend: {
+              text: "Can we share the name and email address with the company if they request that information?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          classes: "govuk-radios--inline",
+          errorMessage: shareContactDetailsError,
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: data['shareContactDetails'] == "yes"
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: data['shareContactDetails'] == "no"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

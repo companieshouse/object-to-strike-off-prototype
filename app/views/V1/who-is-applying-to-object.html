@@ -1,0 +1,80 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+{% if errorList %}Error: {% endif %}
+Who is applying to object? - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+
+{{ govukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: "This is a new service - Help us improve it by providing feedback"
+}) }}
+
+<div class="signed-in-user">
+  {% if data.email %}
+    <span>{{ data.email }}</span>
+  {% endif %}
+  <a class="govuk-link" href="#">Sign out</a>
+</div>
+
+{{ govukBackLink({
+  text: "Back",
+  href: "check-your-phone.html"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorList %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <form action="/V1/who-is-applying-to-object" method="post" novalidate>
+      {{ govukRadios({
+        idPrefix: "applicant-type",
+        name: "applicant-type",
+        fieldset: {
+          legend: {
+            text: "Who is applying to object?",
+            classes: "govuk-fieldset__legend--l",
+            isPageHeading: true
+          }
+        },
+        errorMessage: applicantTypeError,
+        items: [
+          {
+            value: "self-or-company",
+            text: "I'm objecting for myself, or a company I work for",
+            checked: data['applicant-type'] == "self-or-company",
+            attributes: {
+              required: true
+            }
+          },
+          {
+            value: "client",
+            text: "I'm objecting on behalf of a client",
+            checked: data['applicant-type'] == "client"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

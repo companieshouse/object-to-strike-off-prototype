@@ -1,0 +1,63 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Sign in to Companies House - GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Sign in to Companies House
+    </h1>
+
+    <p class="govuk-body">
+      From now on, everyone must sign in to Companies House using GOV.UK One Login.
+    </p>
+
+    <p class="govuk-body">
+      You'll be able to create a GOV.UK One Login if you do not already have one.
+    </p>
+
+    <h2 class="govuk-heading-m">
+      You can save your existing information
+    </h2>
+
+    <p class="govuk-body">
+      If you use the same email address for your GOV.UK One Login as your existing Companies House account, your information will be stored, such as:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your filing history</li>
+      <li>companies you follow</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Go to GOV.UK One Login",
+      href: "create-or-sign-in.html"
+    }) }}
+
+    <p class="govuk-body">
+      <a href="https://www.gov.uk/using-your-gov-uk-one-login" class="govuk-link">About GOV.UK One Login</a>
+    </p>
+
+    <h2 class="govuk-heading-m">
+      Other ways to sign in
+    </h2>
+
+    <p class="govuk-body">
+      If you still access your Companies House account without signing in to GOV.UK One Login, you can sign in with existing Companies House account details instead.
+    </p>
+
+    <p class="govuk-body">
+      <a href="enter-email.html" class="govuk-link">
+        Sign in with existing Companies House account details
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

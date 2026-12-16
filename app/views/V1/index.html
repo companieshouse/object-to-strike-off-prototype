@@ -1,0 +1,69 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "V1 pages" %}
+{% set bodyClasses = "prototype-page-index" %}
+
+{% macro pageLink(href, text) %}
+  <li>
+    <a class="govuk-link" href="{{ href }}">{{ text }}</a>
+    {{ govukTag({
+      text: "Live",
+      classes: "govuk-tag--blue"
+    }) }}
+  </li>
+{% endmacro %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ govukNotificationBanner({
+        type: "important",
+        titleText: "Important",
+        html: '<h2 class="govuk-heading-m">This version of the prototype is being actively worked on</h2><p class="govuk-body">This prototype mirrors the live service as it was on 16 December 2026. Some things might not work correctly or change very quickly. If you have any questions, contact Sara Shipley.</p>'
+      }) }}
+
+      <span class="govuk-caption-m">Version 1</span>
+      <h1 class="govuk-heading-xl">Apply to object to a company being struck off</h1>
+
+      {{ govukInsetText({
+        html: '<p class="govuk-body">Testing note: Ask the participant to look up <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/search/companies?q=Garden%20Solutions%20Limited" target="_blank" rel="noopener noreferrer">Garden Solutions Limited</a> on the live Companies House register and tell you its company number. Expected answer: <strong>07596971</strong>.</p>'
+      }) }}
+
+      <h2 class="govuk-heading-m">Pre-submission screens</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {{ pageLink("/V1/when-you-can-object.html", "When you can object") }}
+        {{ pageLink("/V1/make-an-objection.html", "Make an objection") }}
+      </ul>
+
+      <h2 class="govuk-heading-m">GOV.UK One Login screens</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {{ pageLink("/V1/sign-in-to-companies-house.html", "Sign in to Companies House") }}
+        {{ pageLink("/V1/create-or-sign-in.html", "Create or sign in") }}
+        {{ pageLink("/V1/enter-email.html", "Enter your email address to sign in to your GOV.UK One Login") }}
+        {{ pageLink("/V1/enter-password.html", "Enter your password") }}
+        {{ pageLink("/V1/check-your-phone.html", "Check your phone") }}
+      </ul>
+
+      <h2 class="govuk-heading-m">Company details</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {{ pageLink("/V1/who-is-applying-to-object.html", "Who is applying to object?") }}
+        {{ pageLink("/V1/objecting-entity-name.html", "Tell us your name or company name") }}
+        {{ pageLink("/V1/company-number.html", "What is the company number?") }}
+        {{ pageLink("/V1/confirm-company.html", "Confirm the company") }}
+        {{ pageLink("/V1/objection-reason.html", "Why are you objecting?") }}
+        {{ pageLink("/V1/document-upload.html", "Upload documents to support your objection") }}
+      </ul>
+
+      <h2 class="govuk-heading-m">Signing screens</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {{ pageLink("/V1/check-your-answers.html", "Check your answers") }}
+        {{ pageLink("/V1/application-submitted.html", "Application submitted") }}
+      </ul>
+
+      <h2 class="govuk-heading-m">Other pages</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {{ pageLink("/V1/after-you-object.html", "After you object") }}
+      </ul>
+    </div>
+  </div>
+{% endblock %}
