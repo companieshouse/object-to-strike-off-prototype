@@ -6,11 +6,12 @@
 
 {% set bodyClasses = "application-submitted" %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    productName: "Companies House",
-    containerClasses: "govuk-width-container"
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: "This is a new service – your feedback will help us to improve it."
   }) }}
 {% endblock %}
 
