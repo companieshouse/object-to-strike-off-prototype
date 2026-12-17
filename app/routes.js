@@ -91,11 +91,33 @@ router.post('/V1/company-number', (req, res) => {
     })
   }
 
+  const company = {
+    '07596971': {
+      name: 'Garden Solutions Limited',
+      status: 'Active',
+      incorporationDate: '14 February 2011',
+      type: 'Private limited Company',
+      registeredOfficeAddress: '1 Example Road, Anytown, AB1 2CD',
+      gazetteNoticeDate: '28 April 2026'
+    },
+    '14823857': { name: 'YVONNETEE LIMITED' },
+    '16193196': {
+      name: 'ADVANTAGE APPAREL LTD',
+      status: 'Active',
+      incorporationDate: '19 January 2025',
+      type: 'Private limited Company',
+      registeredOfficeAddress: '66 Lytham Close, Great Sankey, WA5 2GH',
+      gazetteNoticeDate: '28 April 2026'
+    }
+  }[companyNumber] || {}
+
   req.session.data.companyNumber = companyNumber
-  req.session.data.companyName = {
-    '07596971': 'Garden Solutions Limited',
-    '14823857': 'YVONNETEE LIMITED'
-  }[companyNumber] || 'Prototype test company'
+  req.session.data.companyName = company?.name || 'Prototype test company'
+  req.session.data.companyStatus = company.status || 'Active'
+  req.session.data.companyIncorporationDate = company.incorporationDate || '1 January 2020'
+  req.session.data.companyType = company.type || 'Private limited Company'
+  req.session.data.companyRegisteredOfficeAddress = company.registeredOfficeAddress || '1 Example Road, Anytown, AB1 2CD'
+  req.session.data.gazetteNoticeDate = company.gazetteNoticeDate || '28 April 2026'
 
   res.redirect('/V1/confirm-company')
 })
@@ -132,19 +154,7 @@ router.post('/V1/objecting-entity-name', (req, res) => {
 })
 
 router.post('/V1/confirm-company', (req, res) => {
-  if (!['yes', 'no'].includes(req.body.companyConfirmed)) {
-    const message = 'Select whether this is the company you want to object to'
-    return res.render('V1/confirm-company', {
-      companyConfirmedError: { text: message },
-      errorList: [{ text: message, href: '#company-confirmed' }]
-    })
-  }
-
-  if (req.body.companyConfirmed === 'no') {
-    return res.redirect('/V1/company-number')
-  }
-
-  req.session.data.companyConfirmed = req.body.companyConfirmed
+  req.session.data.companyConfirmed = 'yes'
   res.redirect('/V1/objection-reason')
 })
 

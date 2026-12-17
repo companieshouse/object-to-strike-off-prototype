@@ -1,8 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  {% if errorList %}Error: {% endif %}
-  Confirm the company - GOV.UK
+  Confirm this is the correct company - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -29,55 +28,43 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      {% if errorList %}
-        {{ govukErrorSummary({
-          titleText: "There is a problem",
-          errorList: errorList
-        }) }}
-      {% endif %}
-
       <form action="/V1/confirm-company" method="post" novalidate>
-        <h1 class="govuk-heading-l">Confirm the company</h1>
+        <h1 class="govuk-heading-l">Confirm this is the correct company</h1>
 
-        {{ govukSummaryList({
+        <h2 class="govuk-heading-m">{{ data.companyName }}</h2>
+
+        {{ govukTable({
+          firstCellIsHeader: true,
           rows: [
-            {
-              key: { text: "Company name" },
-              value: { text: data.companyName }
-            },
-            {
-              key: { text: "Company number" },
-              value: { text: data.companyNumber }
-            }
-          ]
-        }) }}
-
-        {{ govukRadios({
-          idPrefix: "company-confirmed",
-          name: "companyConfirmed",
-          fieldset: {
-            legend: {
-              text: "Is this the company you want to object to?",
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
-          errorMessage: companyConfirmedError,
-          items: [
-            {
-              value: "yes",
-              text: "Yes",
-              checked: data.companyConfirmed == "yes"
-            },
-            {
-              value: "no",
-              text: "No",
-              checked: data.companyConfirmed == "no"
-            }
+            [
+              { text: "Company number" },
+              { text: data.companyNumber }
+            ],
+            [
+              { text: "Status" },
+              { text: data.companyStatus }
+            ],
+            [
+              { text: "Incorporation date" },
+              { text: data.companyIncorporationDate }
+            ],
+            [
+              { text: "Company type" },
+              { text: data.companyType }
+            ],
+            [
+              { text: "Registered office address" },
+              { text: data.companyRegisteredOfficeAddress }
+            ],
+            [
+              { text: "Date notice published in The Gazette" },
+              { text: data.gazetteNoticeDate }
+            ]
           ]
         }) }}
 
         {{ govukButton({
-          text: "Continue"
+          text: "Confirm and continue"
         }) }}
       </form>
     </div>

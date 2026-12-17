@@ -2,7 +2,7 @@
 
 {% block pageTitle %}
   {% if errorList %}Error: {% endif %}
-  Why are you objecting to the company being struck off? - GOV.UK
+  Tell us why you're objecting to the company being struck off - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -37,16 +37,19 @@
       {% endif %}
 
       <form action="/V1/objection-reason" method="post" novalidate>
+        <h1 class="govuk-heading-xl" id="reason-heading">
+          Tell us why you're objecting to the company being struck off
+        </h1>
+
         {{ govukTextarea({
           name: "reason",
           id: "reason",
           label: {
-            text: "Why are you objecting to the company being struck off?",
-            classes: "govuk-label--l",
-            isPageHeading: true
+            text: "Your reason for objecting",
+            classes: "govuk-visually-hidden"
           },
           hint: {
-            text: "Give details of why the company should not be struck off."
+            text: "Include any information that supports your objection application. You can upload documents on the next screen."
           },
           value: data.reason,
           errorMessage: reasonError,
