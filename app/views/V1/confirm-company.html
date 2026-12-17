@@ -42,23 +42,23 @@
             ],
             [
               { text: "Status" },
-              { text: data.companyStatus }
+              { text: data.companyStatus if data.companyStatus and data.companyStatus != "Not available in this prototype" else "Active" }
             ],
             [
               { text: "Incorporation date" },
-              { text: data.companyIncorporationDate }
+              { text: data.companyIncorporationDate if data.companyIncorporationDate and data.companyIncorporationDate != "Not available in this prototype" else "1 January 2020" }
             ],
             [
               { text: "Company type" },
-              { text: data.companyType }
+              { text: data.companyType if data.companyType and data.companyType != "Not available in this prototype" else "Private limited Company" }
             ],
             [
               { text: "Registered office address" },
-              { text: data.companyRegisteredOfficeAddress }
+              { text: data.companyRegisteredOfficeAddress if data.companyRegisteredOfficeAddress and data.companyRegisteredOfficeAddress != "Not available in this prototype" else "1 Example Road, Anytown, AB1 2CD" }
             ],
             [
               { text: "Date notice published in The Gazette" },
-              { text: data.gazetteNoticeDate }
+              { text: data.gazetteNoticeDate if data.gazetteNoticeDate and data.gazetteNoticeDate != "Not available in this prototype" else "28 April 2026" }
             ]
           ]
         }) }}
