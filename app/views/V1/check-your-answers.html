@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Check your answers - GOV.UK
+  Check your objection application - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -28,61 +28,82 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Check your answers</h1>
+      <h1 class="govuk-heading-l">Check your objection application</h1>
 
+      <h2 class="govuk-heading-m">Your details</h2>
       {{ govukSummaryList({
         rows: [
           {
-            key: { text: "Name or company you work for" },
+            key: { text: "Email address" },
+            value: { text: data.email }
+          },
+          {
+            key: { text: "Name" },
             value: { text: data.objectingEntityName },
             actions: {
               items: [
-                { href: "objecting-entity-name.html", text: "Change", visuallyHiddenText: "name or company you work for" }
+                { href: "objecting-entity-name.html", text: "Change", visuallyHiddenText: "name" }
               ]
             }
           },
           {
-            key: { text: "Company name" },
-            value: { text: data.companyName },
+            key: { text: "Share identity if company requests it?" },
+            value: { text: "Yes" if data.shareContactDetails == "yes" else "No" },
             actions: {
               items: [
-                { href: "company-number.html", text: "Change", visuallyHiddenText: "company" }
-              ]
-            }
-          },
-          {
-            key: { text: "Company number" },
-            value: { text: data.companyNumber },
-            actions: {
-              items: [
-                { href: "company-number.html", text: "Change", visuallyHiddenText: "company number" }
-              ]
-            }
-          },
-          {
-            key: { text: "Reason for objecting" },
-            value: { text: data.reason },
-            actions: {
-              items: [
-                { href: "objection-reason.html", text: "Change", visuallyHiddenText: "reason for objecting" }
-              ]
-            }
-          },
-          {
-            key: { text: "Supporting document" },
-            value: { text: data.supportingDocumentName },
-            actions: {
-              items: [
-                { href: "document-upload.html", text: "Change", visuallyHiddenText: "supporting document" }
+                { href: "objecting-entity-name.html", text: "Change", visuallyHiddenText: "whether to share identity" }
               ]
             }
           }
         ]
       }) }}
 
+      <h2 class="govuk-heading-m">Company details</h2>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Company name" },
+            value: { text: data.companyName }
+          },
+          {
+            key: { text: "Company number" },
+            value: { text: data.companyNumber }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m">Objection details</h2>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Reason for objection" },
+            value: { text: data.reason },
+            actions: {
+              items: [
+                { href: "objection-reason.html", text: "Change", visuallyHiddenText: "reason for objection" }
+              ]
+            }
+          },
+          {
+            key: { text: "Supporting documents" },
+            value: { text: data.supportingDocumentName },
+            actions: {
+              items: [
+                { href: "document-upload.html", text: "Change", visuallyHiddenText: "supporting documents" }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m">Submit your objection</h2>
+      <p class="govuk-body">
+        By submitting this objection you are confirming that, to the best of your knowledge, the details you are providing are true.
+      </p>
+
       <form action="/V1/check-your-answers" method="post">
         {{ govukButton({
-          text: "Submit objection"
+          text: "Confirm and submit objection"
         }) }}
       </form>
     </div>
